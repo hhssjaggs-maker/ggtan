@@ -1,0 +1,43 @@
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local player = Players.LocalPlayer
+local event = ReplicatedStorage:WaitForChild("ESP_Toggle")
+
+local gui = script.Parent
+local frame = gui:WaitForChild("MainFrame")
+
+local closeBtn = frame:WaitForChild("CloseGUI")
+local hideBtn = frame:WaitForChild("HideGUI")
+local espOnBtn = frame:WaitForChild("ESP_ON")
+local espOffBtn = frame:WaitForChild("ESP_OFF")
+
+local minimized = false
+
+-- ❌ ปิด GUI
+closeBtn.MouseButton1Click:Connect(function()
+	gui.Enabled = false
+end)
+
+-- 📦 ซ่อน / แสดง GUI
+hideBtn.MouseButton1Click:Connect(function()
+	minimized = not minimized
+
+	for _, obj in pairs(frame:GetChildren()) do
+		if obj:IsA("TextButton") and obj ~= hideBtn then
+			obj.Visible = not minimized
+		end
+	end
+
+	hideBtn.Text = minimized and "📂 แสดง GUI" or "📦 ซ่อน GUI"
+end)
+
+-- 👁️ เปิด ESP
+espOnBtn.MouseButton1Click:Connect(function()
+	event:FireServer()
+end)
+
+-- 🚫 ปิด ESP
+espOffBtn.MouseButton1Click:Connect(function()
+	event:FireServer()
+end)
